@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Croatia 2026 — Murphy Family</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #EEF3F5;
+  --white: #FFFFFF;
+  --primary: #0A3D4F;
+  --accent: #1A9AB0;
+  --warm: #C85A2D;
+  --text: #1A2B30;
+  --muted: #5A7279;
+  --border: #D4E2E6;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(10,61,79,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+/* HERO */
+.hero { background: linear-gradient(155deg, #052030 0%, #0A3D4F 55%, #0D5268 100%); color: white; padding: 44px 20px 32px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: radial-gradient(circle at 75% 25%, rgba(26,154,176,0.18) 0%, transparent 50%), radial-gradient(circle at 20% 75%, rgba(200,90,45,0.12) 0%, transparent 40%); pointer-events: none; }
+.hero-eyebrow { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 10px; }
+.hero-title { font-family: var(--font-display); font-size: clamp(34px, 9vw, 54px); font-weight: 700; line-height: 1.05; margin-bottom: 6px; }
+.hero-title .country { color: #6DE0EF; }
+.hero-subtitle { font-size: 14px; color: rgba(255,255,255,0.65); margin-bottom: 24px; }
+.hero-countdown { display: inline-flex; align-items: center; gap: 7px; background: rgba(26,154,176,0.22); border: 1px solid rgba(26,154,176,0.38); border-radius: 20px; padding: 7px 16px; font-family: var(--font-display); font-size: 13px; font-weight: 600; color: #8EEAF5; margin-bottom: 22px; }
+.hero-stats { display: flex; gap: 28px; flex-wrap: wrap; }
+.hero-stat-value { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: white; line-height: 1; }
+.hero-stat-label { font-size: 10px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 3px; }
+
+/* NAV */
+.nav-wrap { position: sticky; top: 0; z-index: 100; background: var(--primary); padding: 0 16px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.nav-wrap::-webkit-scrollbar { display: none; }
+.nav { display: flex; gap: 2px; padding: 9px 0; white-space: nowrap; }
+.nav a { font-family: var(--font-display); font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.6); text-decoration: none; padding: 6px 14px; border-radius: 20px; transition: all 0.18s; letter-spacing: 0.04em; }
+.nav a:hover { background: rgba(255,255,255,0.13); color: white; }
+
+/* LAYOUT */
+.main { max-width: 680px; margin: 0 auto; padding: 0 16px 64px; }
+.section-head { padding: 28px 0 14px; display: flex; align-items: center; gap: 10px; }
+.section-title { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.section-line { flex: 1; height: 1px; background: var(--border); }
+
+/* CARDS */
+.card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 12px; overflow: hidden; }
+.card-body { padding: 18px 20px; }
+.card-title { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--primary); margin-bottom: 3px; }
+.card-sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+
+/* FLIGHTS */
+.flight-row { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.flight-row:last-child { border-bottom: none; }
+.flight-num { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--accent); min-width: 60px; padding-top: 1px; }
+.flight-route { flex: 1; }
+.flight-airports { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--text); }
+.flight-airports .arr { color: var(--muted); font-weight: 400; margin: 0 5px; }
+.flight-time { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.flight-aircraft { font-size: 11px; color: var(--muted); font-style: italic; }
+.flight-class { font-size: 11px; font-weight: 700; font-family: var(--font-display); background: #E5F4F7; color: var(--accent); padding: 4px 9px; border-radius: 5px; white-space: nowrap; flex-shrink: 0; }
+.layover { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: #F5FAFB; border-radius: 7px; margin: 2px 0; font-size: 12px; color: var(--muted); }
+.layover-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+
+/* CONF ROW */
+.conf-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.conf-row:last-child { border-bottom: none; }
+.conf-label { font-size: 12px; color: var(--muted); min-width: 120px; }
+.conf-value { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--primary); letter-spacing: 0.05em; }
+
+/* HOTELS */
+.hotel-head { background: linear-gradient(135deg, #093548 0%, #0D5268 100%); padding: 18px 20px 16px; }
+.hotel-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: white; margin-bottom: 2px; }
+.hotel-city { font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 14px; }
+.hotel-dates { display: flex; gap: 0; }
+.hotel-date { flex: 1; }
+.hotel-date-label { font-size: 10px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; }
+.hotel-date-value { font-family: var(--font-display); font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.9); margin-top: 3px; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+.info-cell { background: var(--white); padding: 12px 16px; }
+.info-cell-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 3px; }
+.info-cell-value { font-family: var(--font-display); font-size: 13px; font-weight: 600; color: var(--text); }
+.hotel-includes { padding: 14px 20px; border-top: 1px solid var(--border); }
+.hotel-includes-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 8px; font-family: var(--font-display); font-weight: 700; }
+.include-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--text); margin-bottom: 5px; }
+.include-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+
+/* NOTES */
+.note { display: flex; align-items: flex-start; gap: 10px; padding: 11px 16px; border-left: 3px solid var(--warm); background: #FEF7F4; border-radius: 0 7px 7px 0; margin: 8px 0; font-size: 13px; color: var(--text); line-height: 1.5; }
+.note-icon { flex-shrink: 0; margin-top: 1px; }
+.note.info { border-left-color: var(--accent); background: #F0F9FB; }
+.note.success { border-left-color: #3A8A50; background: #F2FAF4; }
+
+/* CAR */
+.car-route { display: flex; align-items: center; padding: 16px 20px; background: linear-gradient(135deg, #F0F7FA, #E5EFF3); }
+.car-point { flex: 1; }
+.car-point-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 3px; }
+.car-point-city { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--primary); }
+.car-point-detail { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.car-arrow { font-size: 22px; color: var(--accent); padding: 0 14px; }
+
+/* DAY CARDS */
+.day-card { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 9px; overflow: hidden; }
+.day-header { display: flex; align-items: center; gap: 12px; padding: 13px 16px; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: background 0.15s; }
+.day-header:hover { background: #FAFCFD; }
+.day-num { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--border); min-width: 28px; text-align: center; line-height: 1; }
+.day-stripe { width: 4px; height: 38px; border-radius: 2px; flex-shrink: 0; }
+.day-meta { flex: 1; min-width: 0; }
+.day-date { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 2px; }
+.day-name { font-family: var(--font-display); font-size: 14px; font-weight: 700; color: var(--primary); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.day-badge { font-size: 10px; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+.day-chevron { color: var(--muted); font-size: 20px; flex-shrink: 0; transition: transform 0.2s; line-height: 1; }
+.day-card.open .day-chevron { transform: rotate(180deg); }
+.day-body { display: none; padding: 4px 18px 16px; border-top: 1px solid var(--border); }
+.day-card.open .day-body { display: block; }
+.day-section { margin-top: 14px; }
+.day-section-label { font-size: 10px; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px; }
+.act { display: flex; gap: 10px; margin-bottom: 7px; font-size: 14px; color: var(--text); line-height: 1.5; }
+.act-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; margin-top: 8px; }
+.act strong { font-weight: 600; }
+
+/* Badge and stripe color classes */
+.b-city { background: #E0EEF3; color: #1A6B84; }
+.b-nature { background: #E3F1E8; color: #2A6A40; }
+.b-island { background: #D8F0F5; color: #0C88A0; }
+.b-intl { background: #F3EAE2; color: #8A4820; }
+.b-drive { background: #EAEEF0; color: #50686E; }
+.b-arrive { background: #EAE6F2; color: #4A3A7A; }
+.b-depart { background: #EAE6F2; color: #4A3A7A; }
+.b-flex { background: #ECF0E8; color: #526048; }
+.s-city { background: #1A7A94; }
+.s-nature { background: #3A7A50; }
+.s-island { background: #0E9AB4; }
+.s-intl { background: #A05A2D; }
+.s-drive { background: #7A8C92; }
+.s-arrive { background: #5A4A8A; }
+.s-depart { background: #5A4A8A; }
+.s-flex { background: #7A8268; }
+
+/* TODO ITEMS */
+.todo { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.todo:last-child { border-bottom: none; }
+.todo-icon { font-size: 18px; flex-shrink: 0; line-height: 1.4; }
+.todo-title { font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.todo-detail { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+@media (min-width: 480px) {
+  .main { padding: 0 24px 64px; }
+  .hero { padding: 54px 24px 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Murphy Family · Private Trip Guide</div>
+  <h1 class="hero-title">Croatia <span class="country">2026</span></h1>
+  <p class="hero-subtitle">June 14 – 30 &nbsp;·&nbsp; Boston → Zagreb → Split → Boston</p>
+  <div class="hero-countdown" id="countdown">✈️ Departure in 2 days</div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-value">16</div><div class="hero-stat-label">Days</div></div>
+    <div class="hero-stat"><div class="hero-stat-value">4</div><div class="hero-stat-label">Travelers</div></div>
+    <div class="hero-stat"><div class="hero-stat-value">3</div><div class="hero-stat-label">Countries</div></div>
+    <div class="hero-stat"><div class="hero-stat-value">A380</div><div class="hero-stat-label">Both Ways</div></div>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav class="nav">
+    <a href="#flights">✈ Flights</a>
+    <a href="#hotels">🏨 Hotels</a>
+    <a href="#car">🚗 Car</a>
+    <a href="#itinerary">📅 Itinerary</a>
+    <a href="#reminders">📋 Reminders</a>
+  </nav>
+</div>
+
+<div class="main">
+
+<!-- FLIGHTS -->
+<div id="flights">
+  <div class="section-head"><span class="section-title">Flights</span><div class="section-line"></div></div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-title">Outbound — Sunday, June 14</div>
+      <div class="card-sub">BOS → ZAG via Munich · Lufthansa Business</div>
+      <div class="conf-row"><span class="conf-label">Chase Trip ID</span><span class="conf-value">1014503777</span></div>
+      <div class="conf-row"><span class="conf-label">Airline Confirmation</span><span class="conf-value">MEMHHP</span></div>
+    </div>
+    <div class="card-body" style="padding-top:0">
+      <div class="flight-row">
+        <span class="flight-num">LH 425</span>
+        <div class="flight-route">
+          <div class="flight-airports">BOS <span class="arr">→</span> MUC</div>
+          <div class="flight-time">Sun Jun 14 · 8:05 PM → 9:25 AM+1</div>
+          <div class="flight-aircraft">Airbus A380-800 · Upper Deck</div>
+        </div>
+        <span class="flight-class">Business (Z)</span>
+      </div>
+      <div class="layover"><span class="layover-dot"></span> 2h 5m layover · Munich · Lufthansa Business Lounge</div>
+      <div class="flight-row">
+        <span class="flight-num">LH 1726</span>
+        <div class="flight-route">
+          <div class="flight-airports">MUC <span class="arr">→</span> ZAG</div>
+          <div class="flight-time">Mon Jun 15 · 11:30 AM → 12:35 PM</div>
+          <div class="flight-aircraft">Airbus A320</div>
+        </div>
+        <span class="flight-class">Business (Z)</span>
+      </div>
+    </div>
+    <div class="note info" style="margin:0 16px 16px">
+      <span class="note-icon">💺</span>
+      <span>Seats not assigned yet — call United to request center pairs (D–E seats) on both Lufthansa legs.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-title">Return — Tuesday, June 30</div>
+      <div class="card-sub">SPU → BOS via Munich · Lufthansa/Croatia Airlines Business</div>
+    </div>
+    <div class="card-body" style="padding-top:0">
+      <div class="flight-row">
+        <span class="flight-num">UA 7261</span>
+        <div class="flight-route">
+          <div class="flight-airports">SPU <span class="arr">→</span> MUC</div>
+          <div class="flight-time">Tue Jun 30 · 8:10 AM → 9:35 AM</div>
+          <div class="flight-aircraft">Croatia Airlines</div>
+        </div>
+        <span class="flight-class">Business (P)</span>
+      </div>
+      <div class="layover"><span class="layover-dot"></span> 5h 40m layover · Munich · Lufthansa Business Lounge · Bar, food, showers</div>
+      <div class="flight-row">
+        <span class="flight-num">UA 8902</span>
+        <div class="flight-route">
+          <div class="flight-airports">MUC <span class="arr">→</span> BOS</div>
+          <div class="flight-time">Tue Jun 30 · 3:15 PM → 5:40 PM</div>
+          <div class="flight-aircraft">Airbus A380-800 · Upper Deck</div>
+        </div>
+        <span class="flight-class">Business (P)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note info">
+    <span class="note-icon">🛫</span>
+    <span><strong>BOS Lounge:</strong> Lufthansa Lounge, Terminal E, Level 4, near Gate E11. Open daily 12:15 PM – 9:30 PM. Board directly from the lounge.</span>
+  </div>
+</div>
+
+<!-- HOTELS -->
+<div id="hotels">
+  <div class="section-head"><span class="section-title">Hotels</span><div class="section-line"></div></div>
+
+  <div class="card">
+    <div class="hotel-head">
+      <div class="hotel-name">Boutique Hotel Madison</div>
+      <div class="hotel-city">Zagreb, Croatia · Week 1</div>
+      <div class="hotel-dates">
+        <div class="hotel-date">
+          <div class="hotel-date-label">Check-in</div>
+          <div class="hotel-date-value">Mon Jun 15 · 3:00 PM</div>
+        </div>
+        <div class="hotel-date">
+          <div class="hotel-date-label">Check-out</div>
+          <div class="hotel-date-value">Tue Jun 23 · 11:00 AM</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info-cell"><div class="info-cell-label">Confirmation</div><div class="info-cell-value">2410158733</div></div>
+      <div class="info-cell"><div class="info-cell-label">Chase Trip</div><div class="info-cell-value">1014507832</div></div>
+      <div class="info-cell"><div class="info-cell-label">Duration</div><div class="info-cell-value">8 nights</div></div>
+      <div class="info-cell"><div class="info-cell-label">Resort Fee</div><div class="info-cell-value">$43.22 at hotel</div></div>
+      <div class="info-cell"><div class="info-cell-label">Parking</div><div class="info-cell-value">€20/night</div></div>
+      <div class="info-cell"><div class="info-cell-label">Front Desk</div><div class="info-cell-value">7 AM – 11 PM</div></div>
+    </div>
+    <div class="hotel-includes">
+      <div class="hotel-includes-label">Included</div>
+      <div class="include-item"><span class="include-dot"></span>Free breakfast buffet daily · 7:00 – 10:30 AM</div>
+      <div class="include-item"><span class="include-dot"></span>Spa & jacuzzi access</div>
+      <div class="include-item"><span class="include-dot"></span>Bike & scooter rentals on-site</div>
+      <div class="include-item"><span class="include-dot"></span>Deluxe Suite · King bed + separate kids area · 484 sq ft · Kitchen · City view</div>
+    </div>
+    <div class="note info" style="margin: 0 16px 16px">
+      <span class="note-icon">📍</span>
+      <span>Franje Pokornog 1A, Zagreb 10000 · ~2 km from old town, 5 min by tram</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="hotel-head">
+      <div class="hotel-name">Residence by Vestibul Palace</div>
+      <div class="hotel-city">Split, Croatia · Week 2</div>
+      <div class="hotel-dates">
+        <div class="hotel-date">
+          <div class="hotel-date-label">Check-in</div>
+          <div class="hotel-date-value">Tue Jun 23 · 2:00 PM</div>
+        </div>
+        <div class="hotel-date">
+          <div class="hotel-date-label">Check-out</div>
+          <div class="hotel-date-value">Tue Jun 30 · 10:00 AM</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info-cell"><div class="info-cell-label">Confirmation</div><div class="info-cell-value">76215009024</div></div>
+      <div class="info-cell"><div class="info-cell-label">Chase Trip</div><div class="info-cell-value">1014514728</div></div>
+      <div class="info-cell"><div class="info-cell-label">Duration</div><div class="info-cell-value">7 nights</div></div>
+      <div class="info-cell"><div class="info-cell-label">Resort Fee</div><div class="info-cell-value">$81.05 at hotel</div></div>
+      <div class="info-cell"><div class="info-cell-label">Cancel Free</div><div class="info-cell-value">Until Jun 17</div></div>
+      <div class="info-cell"><div class="info-cell-label">Host</div><div class="info-cell-value">Antonia (WhatsApp)</div></div>
+    </div>
+    <div class="hotel-includes">
+      <div class="hotel-includes-label">Included</div>
+      <div class="include-item"><span class="include-dot"></span>Luxury 2-Bedroom Suite · Full kitchen · Balcony/terrace</div>
+      <div class="include-item"><span class="include-dot"></span>Spa · Hot tub, hammam, massage</div>
+      <div class="include-item"><span class="include-dot"></span>Concierge service · Free WiFi</div>
+      <div class="include-item"><span class="include-dot"></span>Peacocks roam the grounds 🦚</div>
+    </div>
+    <div class="note" style="margin: 0 16px 16px">
+      <span class="note-icon">💵</span>
+      <span><strong>Cash only</strong> for all on-site charges. Bring enough Euros for resort fee + any extras.</span>
+    </div>
+    <div class="note info" style="margin: 0 16px 16px">
+      <span class="note-icon">📍</span>
+      <span>Istarska 25, Split 21000 · 5–7 min walk to Diocletian's Palace · 15 min to ferry port</span>
+    </div>
+  </div>
+</div>
+
+<!-- CAR RENTAL -->
+<div id="car">
+  <div class="section-head"><span class="section-title">Car Rental</span><div class="section-line"></div></div>
+  <div class="card">
+    <div class="car-route">
+      <div class="car-point">
+        <div class="car-point-label">Pick-up</div>
+        <div class="car-point-city">Zagreb</div>
+        <div class="car-point-detail">ZAG Airport · Mon Jun 15 · 1:00 PM</div>
+      </div>
+      <div class="car-arrow">→</div>
+      <div class="car-point">
+        <div class="car-point-label">Drop-off</div>
+        <div class="car-point-city">Split</div>
+        <div class="car-point-detail">SPU Airport · Tue Jun 23 · 5:00 PM</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="conf-row"><span class="conf-label">Company</span><span class="conf-value">Avis</span></div>
+      <div class="conf-row"><span class="conf-label">Vehicle</span><span class="conf-value">Audi Q3 or similar · Automatic</span></div>
+      <div class="conf-row"><span class="conf-label">Duration</span><span class="conf-value">8 days · Unlimited miles</span></div>
+      <div class="conf-row"><span class="conf-label">Cost</span><span class="conf-value">$547.52 (54,752 pts)</span></div>
+    </div>
+    <div class="note" style="margin: 0 16px 8px">
+      <span class="note-icon">⚠️</span>
+      <span><strong>At pickup:</strong> Confirm Slovenia cross-border permission &amp; request Green Card (international insurance document). Consider upgrading to Super CDW for zero deductible.</span>
+    </div>
+    <div class="note info" style="margin: 0 16px 8px">
+      <span class="note-icon">🛣️</span>
+      <span><strong>Slovenia vignette:</strong> Buy at evinjeta.dars.si once you have the plate number. Also available at border stations and fuel stops. Fine: up to €800 without one.</span>
+    </div>
+    <div class="note info" style="margin: 0 16px 16px">
+      <span class="note-icon">🅿️</span>
+      <span><strong>Dropoff logistics:</strong> Split Airport is 25 km from city center. Drop car at airport, then taxi to Vestibul Palace (~€25–30, 30 min).</span>
+    </div>
+  </div>
+</div>
+
+<!-- ITINERARY -->
+<div id="itinerary">
+  <div class="section-head"><span class="section-title">Day-by-Day Itinerary</span><div class="section-line"></div></div>
+
+  <!-- WEEK 1 HEADER -->
+  <div style="font-family:var(--font-display);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin:4px 0 10px;padding-left:2px;">Week 1 · Zagreb &amp; Inland Croatia</div>
+
+  <!-- DAY 1 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">1</span>
+      <div class="day-stripe s-arrive"></div>
+      <div class="day-meta">
+        <div class="day-date">Mon · Jun 15</div>
+        <div class="day-name">Arrival · Zagreb</div>
+      </div>
+      <span class="day-badge b-arrive">Arrival</span>
+      <span class="day-chevron">⌄</span>
+    </div>
+    <div class="day-body">
+      <div class="day-section">
+        <div class="day-section-label">Plan</div>
+        <div class="act"><span class="act-dot"></span><span>Arrive Zagreb Airport <strong>12:35 PM</strong> on LH 1726</span></div>
+        <div class="act"><span class="act-dot"></span><span>Pick up <strong>Avis rental car</strong> at airport (1:00 PM) · confirm Slovenia permission &amp; Green Card</span></div>
+        <div class="act"><span class="act-dot"></span><span>Check into <strong>Hotel Madison</strong> at 3:00 PM · unpack, decompress</span></div>
+        <div class="act"><span class="act-dot"></span><span>Evening stroll to <strong>Tkalčićeva Street</strong> for dinner · Zagreb's most lively café street</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">2</span>
+      <div class="day-stripe s-city"></div>
+      <div class="day-meta">
+        <div class="day-date">Tue · Jun 16</div>
+        <div class="day-name">Zagreb Old Town &amp; Museums</div>
+      </div>
+      <span class="day-badge b-city">Zagreb</span>
+      <span class="day-chevron">⌄</span>
+    </div>
+    <div class="day-body">
+      <div class="day-section">
+        <div class="day-section-label">Upper Town</div>
+        <div class="act"><span class="act-dot"></span><span><strong>Stone Gate</strong> — Zagreb's only surviving city gate, active shrine inside</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>St. Mark's Church</strong> — iconic tiled roof with Croatian coat of arms</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Lotrščak Tower</strong> — noon cannon fires daily · climb for panoramic views</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Funicular</strong> — one of the world's shortest, connects Upper and Lower Town</span></div>
+      </div>
+      <div class="day-section">
+        <div class="day-section-label">Museums (kids love these)</div>
+        <div class="act"><span class="act-dot"></span><span><strong>Museum of Illusions</strong> — optical illusions, holograms, hands-on exhibits</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Nikola Tesla Technical Museum</strong> — planetarium, mine tour, live Tesla experiments</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Museum of Broken Relationships</strong> — quirky, touching, genuinely great</span></div>
+      </div>
+      <div class="day-section">
+        <div class="day-section-label">Food</div>
+        <div class="act"><span class="act-dot"></span><span>Dinner: try <strong>štrukli</strong> — Zagreb's signature baked/boiled cheese pastry</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">3</span>
+      <div class="day-stripe s-nature"></div>
+      <div class="day-meta">
+        <div class="day-date">Wed · Jun 17</div>
+        <div class="day-name">Maksimir Park, Zoo &amp; Jarun Lake</div>
+      </div>
+      <span class="day-badge b-nature">Nature</span>
+      <span class="day-chevron">⌄</span>
+    </div>
+    <div class="day-body">
+      <div class="day-section">
+        <div class="day-section-label">Plan</div>
+        <div class="act"><span class="act-dot"></span><span><strong>Maksimir Park &amp; Zoo</strong> — 275+ species, lakes, trails, great for picnics. Morning is best.</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Jarun Lake</strong> afternoon — swimming, paddleboarding, playgrounds, beach bars</span></div>
+        <div class="act"><span class="act-dot"></span><span>Ice cream at <strong>Vincek</strong> on Ilica Street — Zagreb institution, legendary scoops</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">4</span>
+      <div class="day-stripe s-nature"></div>
+      <div class="day-meta">
+        <div class="day-date">Thu · Jun 18</div>
+        <div class="day-name">Plitvice Lakes + Rastoke</div>
+      </div>
+      <span class="day-badge b-nature">National Park</span>
+      <span class="day-chevron">⌄</span>
+    </div>
+    <div class="day-body">
+      <div class="note" style="margin: 12px 0 8px">
+        <span class="note-icon">🎟️</span>
+        <span><strong>Tickets required:</strong> Book timed entry at np-plitvicka-jezera.hr · earliest morning slot · Entrance 1 recommended · sells out in peak season!</span>
+      </div>
+      <div class="day-section">
+        <div class="day-section-label">Plan</div>
+        <div class="act"><span class="act-dot"></span><span><strong>Leave hotel 6:30 AM</strong> — 2-hour drive to arrive at opening (7:00 AM)</span></div>
+        <div class="act"><span class="act-dot"></span><span>Follow <strong>Program B or H</strong> — 4–5 hours, ~6–8 km, doable for a 9-year-old. 16 turquoise lakes, 90+ waterfalls, boardwalks over water.</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Electric boat ride</strong> across Lake Kozjak — included with ticket</span></div>
+        <div class="act"><span class="act-dot"></span><span>Pack snacks and water — restaurant at park is busy and overpriced</span></div>
+        <div class="act"><span class="act-dot"></span><span>On the way back: stop at <strong>Rastoke</strong> ("Small Plitvice") near Slunj — watermills, cascading streams, 30-min charming detour</span></div>
+      </div>
+      <div class="note info" style="margin-top:10px">
+        <span class="note-icon">🌊</span>
+        <span>Swimming is NOT allowed at Plitvice. Save that for Krka (June 26).</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">5</span>
+      <div class="day-stripe s-city"></div>
+      <div class="day-meta">
+        <div class="day-date">Fri · Jun 19</div>
+        <div class="day-name">Zagreb Recovery Day</div>
+      </div>
+      <span class="day-badge b-city">Zagreb</span>
+      <span class="day-chevron">⌄</span>
+    </div>
+    <div class="day-body">
+      <div class="day-section">
+        <div class="day-section-label">Easy day after Plitvice</div>
+        <div class="act"><span class="act-dot"></span><span><strong>Chocolate Museum</strong> — interactive, sweet, and very kid-friendly</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Grič Tunnel</strong> — WWII underground passage beneath Upper Town, cool and eerie</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Video Game History Museum</strong> — Ava and Emma will approve</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Museum of Contemporary Art</strong> — has a giant slide from the top floor. Enough said.</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Strossmayer Promenade</strong> at sunset — the "Green Horseshoe," great evening walk</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">6</span>
+      <div class="day-stripe s-intl"></div>
+      <div class="day-meta">
+        <div class="day-date">Sat · Jun 20</div>
+        <div class="day-name">Day Trip — Slovenia</div>
+      </div>
+      <span class="day-badge b-intl">Slovenia</span>
+      <span class="day-chevron">⌄</span>
+    </div>
+    <div class="day-body">
+      <div class="note info" style="margin: 12px 0 8px">
+        <span class="note-icon">🇸🇮</span>
+        <span>Croatia &amp; Slovenia are both Schengen — no passport control at border, but <strong>bring passports</strong>. Buy Slovenia <strong>e-vignette</strong> before entering motorway (evinjeta.dars.si, needs plate number). Fine up to €800 without one.</span>
+      </div>
+      <div class="day-section">
+        <div class="day-section-label">Lake Bled (morning)</div>
+        <div class="act"><span class="act-dot"></span><span>Leave Zagreb ~7:00 AM — 2h 15m drive to Bled</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Pletna boat</strong> to Bled Island — traditional wooden rowboat, iconic view</span></div>
+        <div class="act"><span class="act-dot"></span><span>Climb <strong>99 steps</strong> to church, ring the wishing bell</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Bled Castle</strong> — oldest in Slovenia, museum, print shop, wine cellar, stunning lake views</span></div>
+        <div class="act"><span class="act-dot"></span><span>🍰 Try <strong>kremšnita</strong> (Bled cream cake) — do not skip this</span></div>
+      </div>
+      <div class="day-section">
+        <div class="day-section-label">Ljubljana (afternoon)</div>
+        <div class="act"><span class="act-dot"></span><span>Walk along the <strong>Ljubljanica River</strong> — beautiful café-lined banks</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Dragon Bridge</strong> — Ljubljana's iconic landmark</span></div>
+        <div class="act"><span class="act-dot"></span><span>Funicular up to <strong>Ljubljana Castle</strong> for panoramic views</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 7 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">7</span>
+      <div class="day-stripe s-nature"></div>
+      <div class="day-meta">
+        <div class="day-date">Sun · Jun 21</div>
+        <div class="day-name">Trakošćan Castle &amp; Varaždin</div>
+      </div>
+      <span class="day-badge b-nature">Castles</span>
+      <span class="day-chevron">⌄</span>
+    </div>
+    <div class="day-body">
+      <div class="day-section">
+        <div class="day-section-label">Plan · 1.5 hr drive north into Zagorje</div>
+        <div class="act"><span class="act-dot"></span><span><strong>Trakošćan Castle</strong> — fairytale castle above a lake, surrounded by forest. Girls can explore towers and turrets.</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Varaždin</strong> — "Little Vienna," baroque architecture, fortress museum, outdoor cafés. Great lunch stop.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 8 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">8</span>
+      <div class="day-stripe s-flex"></div>
+      <div class="day-meta">
+        <div class="day-date">Mon · Jun 22</div>
+        <div class="day-name">Flex &amp; Pack · Last Zagreb Day</div>
+      </div>
+      <span class="day-badge b-flex">Flex</span>
+      <span class="day-chevron">⌄</span>
+    </div>
+    <div class="day-body">
+      <div class="day-section">
+        <div class="day-section-label">Plan</div>
+        <div class="act"><span class="act-dot"></span><span>Any missed Zagreb spots, souvenir shopping, or spa time at Hotel Madison</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Pack everything</strong> for the move to Split tomorrow · Check-out is 11:00 AM</span></div>
+        <div class="act"><span class="act-dot"></span><span>Final Zagreb dinner — somewhere nice on Tkalčićeva or upper town</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSITION -->
+  <div style="font-family:var(--font-display);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin:18px 0 10px;padding-left:2px;">Transition · Zagreb → Split</div>
+
+  <!-- DAY 9 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">9</span>
+      <div class="day-stripe s-drive"></div>
+      <div class="day-meta">
+        <div class="day-date">Tue · Jun 23</div>
+        <div class="day-name">Drive Day · Zadar Stop</div>
+      </div>
+      <span class="day-badge b-drive">Drive Day</span>
+      <span class="day-chevron">⌄</span>
+    </div>
+    <div class="day-body">
+      <div class="day-section">
+        <div class="day-section-label">Route: Zagreb → Zadar (2.5 hrs) → Split (1.5 hrs more)</div>
+        <div class="act"><span class="act-dot"></span><span><strong>Check out Hotel Madison</strong> by 11:00 AM</span></div>
+        <div class="act"><span class="act-dot"></span><span>Drive to <strong>Zadar</strong> — arrive late morning. Grab lunch on the waterfront.</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Sea Organ</strong> — waves push air through underwater pipes, plays natural music. Unique in the world.</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Sun Salutation</strong> — solar-powered light installation right next to Sea Organ. Beautiful in sun.</span></div>
+        <div class="act"><span class="act-dot"></span><span>Walk the compact Zadar old town (~1 hr), then continue south to Split</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Drop rental car at Split Airport</strong> by 5:00 PM · taxi to Vestibul Palace (~€25–30)</span></div>
+        <div class="act"><span class="act-dot"></span><span>Check into <strong>Vestibul Palace</strong> (2:00 PM check-in — coordinate if arriving late)</span></div>
+        <div class="act"><span class="act-dot"></span><span>Evening walk on the <strong>Riva</strong> (Split's waterfront promenade)</span></div>
+      </div>
+      <div class="note info" style="margin-top:10px">
+        <span class="note-icon">💡</span>
+        <span>If you want to arrive in Split earlier, skip Zadar and stop at Šibenik instead (45 min before Split) — UNESCO cathedral, great for a quick stretch.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 2 HEADER -->
+  <div style="font-family:var(--font-display);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin:18px 0 10px;padding-left:2px;">Week 2 · Split &amp; Dalmatian Coast</div>
+
+  <!-- DAY 10 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">10</span>
+      <div class="day-stripe s-city"></div>
+      <div class="day-meta">
+        <div class="day-date">Wed · Jun 24</div>
+        <div class="day-name">Diocletian's Palace &amp; Split Old Town</div>
+      </div>
+      <span class="day-badge b-city">Split</span>
+      <span class="day-chevron">⌄</span>
+    </div>
+    <div class="day-body">
+      <div class="day-section">
+        <div class="day-section-label">Diocletian's Palace</div>
+        <div class="act"><span class="act-dot"></span><span><strong>Underground cellars</strong> — Game of Thrones filming location (Daenerys's dragons). Cool and atmospheric.</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Peristyle courtyard</strong> — heart of the palace, still in use after 1,700 years</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Cathedral bell tower</strong> — climb for great views over Split</span></div>
+      </div>
+      <div class="day-section">
+        <div class="day-section-label">Afternoon</div>
+        <div class="act"><span class="act-dot"></span><span><strong>Marjan Hill</strong> — 30–45 min climb, panoramic views over the city and islands, quiet beaches at the base</span></div>
+      </div>
+      <div class="day-section">
+        <div class="day-section-label">Food</div>
+        <div class="act"><span class="act-dot"></span><span>Dinner: order <strong>peka</strong> in advance — meat or seafood slow-cooked under a bell lid. Must be ordered hours ahead at most restaurants.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 11 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">11</span>
+      <div class="day-stripe s-island"></div>
+      <div class="day-meta">
+        <div class="day-date">Thu · Jun 25</div>
+        <div class="day-name">Island Day — Brač</div>
+      </div>
+      <span class="day-badge b-island">Island</span>
+      <span class="day-chevron">⌄</span>
+    </div>
+    <div class="day-body">
+      <div class="note success" style="margin: 12px 0 8px">
+        <span class="note-icon">✅</span>
+        <span>Catamaran to Bol booked · ~50 min crossing</span>
+      </div>
+      <div class="day-section">
+        <div class="day-section-label">Plan</div>
+        <div class="act"><span class="act-dot"></span><span><strong>Zlatni Rat</strong> (Golden Horn) beach — V-shaped pebble beach that shifts with currents, shallow clear water, family paradise</span></div>
+        <div class="act"><span class="act-dot"></span><span>Windsurfing and paddleboarding available at the beach</span></div>
+        <div class="act"><span class="act-dot"></span><span>Optional: hike to <strong>Vidova Gora</strong> — highest peak on any Adriatic island (778m), 2–3 hours, stunning views. Skip if energy is low.</span></div>
+        <div class="act"><span class="act-dot"></span><span>Evening ferry back to Split</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 12 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">12</span>
+      <div class="day-stripe s-nature"></div>
+      <div class="day-meta">
+        <div class="day-date">Fri · Jun 26</div>
+        <div class="day-name">Krka National Park</div>
+      </div>
+      <span class="day-badge b-nature">National Park</span>
+      <span class="day-chevron">⌄</span>
+    </div>
+    <div class="day-body">
+      <div class="note" style="margin: 12px 0 8px">
+        <span class="note-icon">🎟️</span>
+        <span><strong>Still to book:</strong> Guided tour from Split (~€25–30/person, entrance separate) or rent a car for the day. Entrance: Adults €30, Kids 7–18 €15, Under 7 free.</span>
+      </div>
+      <div class="day-section">
+        <div class="day-section-label">Plan · 1.5 hrs from Split</div>
+        <div class="act"><span class="act-dot"></span><span><strong>Skradinski Buk waterfall</strong> — 17 travertine terraces, 800m boardwalk, watermills and ethnographic village</span></div>
+        <div class="act"><span class="act-dot"></span><span>🏊 <strong>Swimming allowed</strong> in the Krka River near Skradin — the only Croatian national park where you can swim. Girls will love this.</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Boat cruise</strong> down Krka canyon — included with entry</span></div>
+        <div class="act"><span class="act-dot"></span><span>Lunch in <strong>Skradin</strong> — charming small town at park entrance</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 13 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">13</span>
+      <div class="day-stripe s-island"></div>
+      <div class="day-meta">
+        <div class="day-date">Sat · Jun 27</div>
+        <div class="day-name">Island Day — Hvar</div>
+      </div>
+      <span class="day-badge b-island">Island</span>
+      <span class="day-chevron">⌄</span>
+    </div>
+    <div class="day-body">
+      <div class="note success" style="margin: 12px 0 8px">
+        <span class="note-icon">✅</span>
+        <span>Catamaran to Hvar booked · ~1 hour crossing</span>
+      </div>
+      <div class="day-section">
+        <div class="day-section-label">Plan</div>
+        <div class="act"><span class="act-dot"></span><span><strong>Fortica</strong> (Spanish Fortress) — climb up for panoramic views of Hvar town and the Pakleni Islands</span></div>
+        <div class="act"><span class="act-dot"></span><span>Hvar main square — <strong>St. Stephen's Cathedral</strong>, one of Dalmatia's largest squares</span></div>
+        <div class="act"><span class="act-dot"></span><span>Water taxi to <strong>Pakleni Islands</strong> — crystal clear water, snorkeling, secluded beaches. Must-do.</span></div>
+        <div class="act"><span class="act-dot"></span><span>Late afternoon ferry back to Split</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 14 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">14</span>
+      <div class="day-stripe s-intl"></div>
+      <div class="day-meta">
+        <div class="day-date">Sun · Jun 28</div>
+        <div class="day-name">Bosnia Day — Mostar &amp; Blagaj</div>
+      </div>
+      <span class="day-badge b-intl">Bosnia</span>
+      <span class="day-chevron">⌄</span>
+    </div>
+    <div class="day-body">
+      <div class="note" style="margin: 12px 0 8px">
+        <span class="note-icon">🛂</span>
+        <span><strong>Passports required</strong> — Bosnia is not Schengen. Different border control from Slovenia day. Rent a day car from Split and confirm Bosnia crossing is permitted.</span>
+      </div>
+      <div class="day-section">
+        <div class="day-section-label">Mostar · 1.5–2 hrs from Split</div>
+        <div class="act"><span class="act-dot"></span><span>Leave Split <strong>8:00 AM</strong>, drive south through the Neretva valley, cross into Bosnia at Metković/Čapljina</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Stari Most</strong> (Old Bridge) — UNESCO World Heritage, 16th-century Ottoman bridge over the Neretva. Watch divers leap from the top.</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Kujundžiluk bazaar</strong> — Ottoman old bazaar, copperwork, Turkish coffee, great souvenirs</span></div>
+        <div class="act"><span class="act-dot"></span><span>Lunch in Mostar: <strong>cevapi</strong> (grilled sausages in flatbread) and <strong>burek</strong> (flaky pastry, meat or cheese)</span></div>
+      </div>
+      <div class="day-section">
+        <div class="day-section-label">Blagaj · 15 min from Mostar</div>
+        <div class="act"><span class="act-dot"></span><span><strong>Blagaj Tekke</strong> — 16th-century Dervish monastery built directly into a cliff face at the source of the Buna River. Luminous blue water rushes out of the rock. Extraordinary.</span></div>
+        <div class="act"><span class="act-dot"></span><span>Return to Split — arrive <strong>6:00–7:00 PM</strong></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 15 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">15</span>
+      <div class="day-stripe s-city"></div>
+      <div class="day-meta">
+        <div class="day-date">Mon · Jun 29</div>
+        <div class="day-name">Trogir &amp; Last Beach Day</div>
+      </div>
+      <span class="day-badge b-city">Split</span>
+      <span class="day-chevron">⌄</span>
+    </div>
+    <div class="day-body">
+      <div class="day-section">
+        <div class="day-section-label">Morning — Trogir (30 min west of Split)</div>
+        <div class="act"><span class="act-dot"></span><span><strong>Trogir old town</strong> — UNESCO medieval island city, impossibly compact and charming</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Kamerlengo Fortress</strong> — ramparts the kids can walk along, great views</span></div>
+        <div class="act"><span class="act-dot"></span><span>Waterfront seafood lunch before heading back</span></div>
+      </div>
+      <div class="day-section">
+        <div class="day-section-label">Afternoon — Back in Split</div>
+        <div class="act"><span class="act-dot"></span><span>Beach time at <strong>Bačvice</strong> (Split's main city beach, shallow and fun for kids) or Marjan Hill coves</span></div>
+        <div class="act"><span class="act-dot"></span><span>Farewell dinner on the Riva · Early night — flight at <strong>8:10 AM tomorrow</strong></span></div>
+      </div>
+      <div class="note" style="margin-top:10px">
+        <span class="note-icon">🧳</span>
+        <span>Pack tonight. Check-out is 10:00 AM, flight is 8:10 AM — leave hotel by 6:30 AM.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 16 -->
+  <div class="day-card">
+    <div class="day-header" onclick="toggle(this)">
+      <span class="day-num">16</span>
+      <div class="day-stripe s-depart"></div>
+      <div class="day-meta">
+        <div class="day-date">Tue · Jun 30</div>
+        <div class="day-name">Departure Day</div>
+      </div>
+      <span class="day-badge b-depart">Departure</span>
+      <span class="day-chevron">⌄</span>
+    </div>
+    <div class="day-body">
+      <div class="day-section">
+        <div class="day-section-label">Plan</div>
+        <div class="act"><span class="act-dot"></span><span>Check out Vestibul Palace by <strong>10:00 AM</strong> (or arrange late checkout with Antonia if needed) · Leave for airport by 6:30 AM for 8:10 flight</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>UA 7261</strong> (Croatia Airlines) · SPU 8:10 AM → MUC 9:35 AM</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>Munich layover 5h 40m</strong> — Lufthansa Business Lounge · buffet, bar, showers, Wi-Fi. Solid layover.</span></div>
+        <div class="act"><span class="act-dot"></span><span><strong>UA 8902</strong> (Lufthansa A380) · MUC 3:15 PM → BOS 5:40 PM</span></div>
+        <div class="act"><span class="act-dot"></span><span>Home for dinner · 4 days before July 4th 🎆</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- REMINDERS -->
+<div id="reminders">
+  <div class="section-head"><span class="section-title">Reminders &amp; Still To Book</span><div class="section-line"></div></div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-title">Still To Book</div>
+      <div class="card-sub">A few things still need reservations</div>
+      <div class="todo">
+        <span class="todo-icon">🎟️</span>
+        <div>
+          <div class="todo-title">Plitvice Lakes Tickets</div>
+          <div class="todo-detail">np-plitvicka-jezera.hr · Earliest morning slot Jun 18 · Entrance 1 · 4 tickets · Sells out in peak season</div>
+        </div>
+      </div>
+      <div class="todo">
+        <span class="todo-icon">⛴️</span>
+        <div>
+          <div class="todo-title">Catamaran — Split to Brač (Bol)</div>
+          <div class="todo-detail">June 25 · jadrolinija.hr or at port · Morning departures fill up · 2026 fast ferry departs 7:30 AM</div>
+        </div>
+      </div>
+      <div class="todo">
+        <span class="todo-icon">⛴️</span>
+        <div>
+          <div class="todo-title">Catamaran — Split to Hvar</div>
+          <div class="todo-detail">June 27 · jadrolinija.hr · Same fast ferry service · Book ahead</div>
+        </div>
+      </div>
+      <div class="todo">
+        <span class="todo-icon">🌊</span>
+        <div>
+          <div class="todo-title">Krka National Park — June 26</div>
+          <div class="todo-detail">Guided tour from Split (~€25–30/person, entrance separate) OR day car rental. Entrance: Adults €30, Kids 7–18 €15.</div>
+        </div>
+      </div>
+      <div class="todo">
+        <span class="todo-icon">🚗</span>
+        <div>
+          <div class="todo-title">Bosnia Day Car Rental — June 28</div>
+          <div class="todo-detail">Rent for one day in Split · Must confirm Bosnia crossing is permitted · Passports required at border</div>
+        </div>
+      </div>
+      <div class="todo">
+        <span class="todo-icon">💺</span>
+        <div>
+          <div class="todo-title">Call United for Seat Assignments</div>
+          <div class="todo-detail">Request center pairs (D–E seats) on Lufthansa legs · Chase confirmation MEMHHP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-title">Key Reminders</div>
+      <div class="card-sub">Things to know and not forget</div>
+      <div class="todo">
+        <span class="todo-icon">💵</span>
+        <div>
+          <div class="todo-title">Cash for Vestibul Palace</div>
+          <div class="todo-detail">On-site charges (resort fee $81.05 + any extras) are cash only. Bring Euros.</div>
+        </div>
+      </div>
+      <div class="todo">
+        <span class="todo-icon">🛣️</span>
+        <div>
+          <div class="todo-title">Slovenia E-Vignette</div>
+          <div class="todo-detail">Buy at evinjeta.dars.si once you have the Avis plate number. Or purchase at border/fuel stations. Required before entering Slovenian motorway on Jun 20.</div>
+        </div>
+      </div>
+      <div class="todo">
+        <span class="todo-icon">🛂</span>
+        <div>
+          <div class="todo-title">Bosnia Border — Passports Required</div>
+          <div class="todo-detail">June 28 Bosnia day: Bosnia is not Schengen. Bring all 4 passports. Different procedure from Slovenia. Day rental car must permit Bosnia crossing.</div>
+        </div>
+      </div>
+      <div class="todo">
+        <span class="todo-icon">🦚</span>
+        <div>
+          <div class="todo-title">Vestibul Palace Peacocks</div>
+          <div class="todo-detail">They really do roam the grounds. Ava and Emma are going to lose it.</div>
+        </div>
+      </div>
+      <div class="todo">
+        <span class="todo-icon">🛫</span>
+        <div>
+          <div class="todo-title">BOS Lounge — Terminal E, Level 4</div>
+          <div class="todo-detail">Lufthansa Lounge near Gate E11 · Open 12:15 PM – 9:30 PM · Board directly from lounge · Flight departs 8:05 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="card-title">Cancellation Deadlines</div>
+      <div class="card-sub">Non-refundable items already locked in</div>
+      <div class="conf-row"><span class="conf-label">Hotel Madison</span><span class="conf-value">Jun 8 (passed)</span></div>
+      <div class="conf-row"><span class="conf-label">Vestibul Palace</span><span class="conf-value">Jun 17 · 11:59 PM local</span></div>
+      <div class="conf-row"><span class="conf-label">Flights</span><span class="conf-value">Non-refundable</span></div>
+      <div class="conf-row"><span class="conf-label">Car Rental</span><span class="conf-value">Jun 12 · 12:59 PM</span></div>
+    </div>
+  </div>
+
+</div>
+</div><!-- end .main -->
+
+<script>
+function toggle(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+
+// Countdown
+(function() {
+  const depart = new Date('2026-06-14T20:05:00-04:00');
+  const now = new Date();
+  const diff = depart - now;
+  const el = document.getElementById('countdown');
+  if (diff <= 0) {
+    el.textContent = '✈️ Bon voyage!';
+    return;
+  }
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  if (days > 0) {
+    el.textContent = '✈️ Departure in ' + days + (days === 1 ? ' day' : ' days');
+  } else {
+    el.textContent = '✈️ Departing in ' + hours + (hours === 1 ? ' hour' : ' hours') + '!';
+  }
+})();
+</script>
+
+</body>
+</html>
